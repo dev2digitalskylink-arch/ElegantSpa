@@ -51,12 +51,12 @@ export default function Footer() {
               {["Home", "About", "Services", "Gallery", "Contact"].map((item) => (
                 <li key={item}>
                   <Link href={item === "Home" ? "/" : `/${item.toLowerCase()}`}>
-                    <a
+                    <span
                       data-testid={`link-footer-${item.toLowerCase()}`}
-                      className="text-sm text-muted-foreground hover:text-primary transition-colors"
+                      className="text-sm text-muted-foreground hover:text-primary transition-colors cursor-pointer"
                     >
                       {item}
-                    </a>
+                    </span>
                   </Link>
                 </li>
               ))}

@@ -22,27 +22,27 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           <Link href="/" data-testid="link-home">
-            <a className="flex items-center gap-2 hover-elevate active-elevate-2 px-3 py-2 rounded-lg transition-all">
+            <span className="flex items-center gap-2 hover-elevate active-elevate-2 px-3 py-2 rounded-lg transition-all cursor-pointer">
               <Sparkles className="w-6 h-6 text-primary" />
               <span className="text-xl font-display font-semibold text-foreground">
                 Serene Beauty
               </span>
-            </a>
+            </span>
           </Link>
 
           <div className="hidden md:flex items-center gap-1">
             {navItems.map((item) => (
               <Link key={item.path} href={item.path}>
-                <a
+                <span
                   data-testid={`link-nav-${item.label.toLowerCase()}`}
-                  className={`px-4 py-2 rounded-lg text-sm font-medium transition-all hover-elevate active-elevate-2 ${
+                  className={`px-4 py-2 rounded-lg text-sm font-medium transition-all hover-elevate active-elevate-2 cursor-pointer ${
                     isActive(item.path)
                       ? "bg-primary/10 text-primary"
                       : "text-foreground"
                   }`}
                 >
                   {item.label}
-                </a>
+                </span>
               </Link>
             ))}
           </div>
@@ -70,28 +70,29 @@ export default function Navbar() {
           <div className="px-4 py-4 space-y-2">
             {navItems.map((item) => (
               <Link key={item.path} href={item.path}>
-                <a
+                <span
                   data-testid={`link-mobile-${item.label.toLowerCase()}`}
                   onClick={() => setIsOpen(false)}
-                  className={`block px-4 py-3 rounded-lg text-sm font-medium transition-all hover-elevate active-elevate-2 ${
+                  className={`block px-4 py-3 rounded-lg text-sm font-medium transition-all hover-elevate active-elevate-2 cursor-pointer ${
                     isActive(item.path)
                       ? "bg-primary/10 text-primary"
                       : "text-foreground"
                   }`}
                 >
                   {item.label}
-                </a>
+                </span>
               </Link>
             ))}
-            <Link href="/booking">
-              <Button
-                data-testid="button-mobile-book"
-                onClick={() => setIsOpen(false)}
-                className="w-full rounded-full"
-              >
-                Book Appointment
-              </Button>
-            </Link>
+            <div onClick={() => setIsOpen(false)}>
+              <Link href="/booking">
+                <Button
+                  data-testid="button-mobile-book"
+                  className="w-full rounded-full"
+                >
+                  Book Appointment
+                </Button>
+              </Link>
+            </div>
           </div>
         </div>
       )}
